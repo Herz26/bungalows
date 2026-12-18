@@ -69,7 +69,7 @@ $s = $saisie;
   <?php if (!empty($resultat['lignes'])): ?>
     <table>
       <?php foreach ($resultat['lignes'] as [$libelle, $valeur]): ?>
-        <tr><td><?= $e($libelle) ?></td><td class="n"><?= is_int($valeur) ? $ar($valeur) : $e($valeur) ?></td></tr>
+        <tr><td><?= $e($libelle) ?></td><td class="n"><?= $libelle === 'Nombre de nuits' ? $e($valeur) : (is_int($valeur) ? $ar($valeur) : $e($valeur)) ?></td></tr>
       <?php endforeach; ?>
     </table>
   <?php endif; ?>
