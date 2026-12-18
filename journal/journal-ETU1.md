@@ -4,3 +4,4 @@
 |---|---|---|---|---|---|
 | 1 | 18/12/2026 | 1 | Règles de dates, capacité, durée, adulte, disponibilité et route `POST /devis` | `a7f188d` | `2027-2-5` refusée par curl ; réservation et fermeture en conflit refusées ; bornes de départ acceptées |
 | 2 | 18/12/2026 | 1 | Validation stricte du nombre d’enfants avant conversion | `8f573aa` | `-1` et `2x` refusés par curl ; `0` accepté |
+| 3 | 18/12/2026 | 1 | Validation stricte du nombre d’adultes avant conversion | `f427667` | `1.5` et `2x` refusés ; `0` refusé par la règle adulte minimum ; `2` accepté par curl |
