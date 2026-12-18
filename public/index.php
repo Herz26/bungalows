@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use Bungalows\Base;
 use Bungalows\Annulation;
 use Bungalows\Disponibilite;
+use Bungalows\Reservation;
 use Bungalows\Tarification;
 use Bungalows\Validation;
 
@@ -94,6 +95,21 @@ Flight::route('POST /devis', function (): void {
         'lignes' => $erreurs ? [] : [['Résultat', 'Demande acceptable']], 'reservable' => false]]);
 });
 
+Flight::route('POST /reserver', function (): void {
+    $s = demande();
+    $resultat = Reservation::enregistrer(Base::ouvrir(), $s, jourDuFormulaire());
+    if (!$resultat['ok']) {
+        page(['saisie' => $s, 'message' => ['type' => 'erreur', 'texte' => implode(' ', $resultat['erreurs'])]]);
+        return;
+    }
+
+    page([
+        'saisie' => $s,
+        'message' => ['type' => 'ok', 'texte' => 'Réservation n°' . $resultat['id'] . ' enregistrée.'],
+        'resultat' => ['erreurs' => [], 'lignes' => $resultat['devis']['lignes']],
+    ]);
+});
+
 Flight::route('POST /annuler/@id', function (string $id): void {
     $db = Base::ouvrir();
     $resultat = Annulation::annuler($db, (int) $id, jourDuFormulaire());
@@ -114,10 +130,5 @@ Flight::route('POST /annuler/@id', function (string $id): void {
         ],
     ]);
 });
-
-// À AJOUTER PAR VOUS (voir tp-etudiant.md) :
-//   POST /devis          calcule et affiche le devis, ou les refus
-//   POST /reserver       enregistre la réservation
-//   POST /annuler/@id    annule une réservation
 
 Flight::start();
