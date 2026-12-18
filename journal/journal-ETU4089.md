@@ -1,3 +1,9 @@
+# Journal de bord individuel (exemple rempli)
+
+**Nom et prénom :** RAZAFINDRALAMBO Herizo
+**Numéro étudiant :** ETU4089
+**Binôme avec :** RABEARISOA Rinah Kamel (ETU4093)
+
 # Journal de bord
 
 | N° | Date | Niveau | Tâche réalisée | Hash du commit | Essais vérifiés |

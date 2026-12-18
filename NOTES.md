@@ -29,13 +29,13 @@ Classes créées dans `src/` et rôle de chacune (une ligne par classe).
 
 ## Réponses aux questions
 
-1. Les pÃ©riodes [a,b[ et [c,d[ se chevauchent si `a < d && c < b`.
-   | PÃ©riode 1 | PÃ©riode 2 | Chevauchement ? |
+1. Les périodes [a,b[ et [c,d[ se chevauchent si `a < d && c < b`.
+   | Période 1 | Période 2 | Chevauchement ? |
    |---|---|---|
-   | 10 â†’ 14 janvier | 14 â†’ 16 janvier | Non |
-   | 10 â†’ 14 janvier | 13 â†’ 15 janvier | Oui |
-   | 10 â†’ 20 janvier | 12 â†’ 13 janvier | Oui |
-   | 10 â†’ 12 janvier | 10 â†’ 12 janvier | Oui |
+   | 10 → 14 janvier | 14 → 16 janvier | Non |
+   | 10 → 14 janvier | 13 → 15 janvier | Oui |
+   | 10 → 20 janvier | 12 → 13 janvier | Oui |
+   | 10 → 12 janvier | 10 → 12 janvier | Oui |
 2. Le départ est le premier jour sans nuitée pour le séjour précédent, et l'arrivée est la première nuitée du suivant. Par exemple, un client quitte le bungalow le matin du 14 janvier et le suivant arrive après le ménage le même jour : les nuits occupées ne se chevauchent pas.
 
 ## Bogue le plus instructif
