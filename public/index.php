@@ -41,7 +41,8 @@ function demande(): array
         'arrivee' => (string) $d->arrivee,
         'depart' => (string) $d->depart,
         'adultes' => (int) $d->adultes,
-        'enfants' => (int) $d->enfants,
+        // Garder le texte brut : la validation doit pouvoir refuser « -1 » ou « 2x ».
+        'enfants' => (string) $d->enfants,
     ];
 }
 
