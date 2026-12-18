@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Disponibilite;
+use Bungalows\Tarification;
 use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
@@ -67,6 +68,26 @@ Flight::route('POST /devis', function (): void {
         && $s['arrivee'] >= jourDuFormulaire() && $s['depart'] > $s['arrivee'];
     if ($b && !$erreurs && $valideDates && !Disponibilite::estLibre($db, $s['id_bungalow'], $s['arrivee'], $s['depart'])) {
         $erreurs[] = 'Bungalow indisponible sur au moins une nuit.';
+    }
+    if ($b && !$erreurs && $valideDates) {
+        $minimal = Tarification::dureeMinimal($s['arrivee'], $s['depart']);
+        $nombreNuits = count(Bungalows\Dates::nuits($s['arrivee'], $s['depart']));
+        if ($nombreNuits < $minimal) {
+            $erreurs[] = 'Séjour trop court : ' . $minimal . ' nuits minimum.';
+        }
+    }
+    if ($b && !$erreurs) {
+        $devis = Tarification::devis($db, $s, $b, jourDuFormulaire());
+        page([
+            'saisie' => $s,
+            'resultat' => [
+                'erreurs' => [],
+                'lignes' => $devis['lignes'],
+                'detail' => $devis['detail'],
+                'reservable' => true,
+            ],
+        ]);
+        return;
     }
     page(['saisie' => $s, 'resultat' => ['erreurs' => $erreurs,
         'lignes' => $erreurs ? [] : [['Résultat', 'Demande acceptable']], 'reservable' => false]]);
