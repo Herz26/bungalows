@@ -40,7 +40,8 @@ function demande(): array
         'email' => trim((string) $d->email),
         'arrivee' => (string) $d->arrivee,
         'depart' => (string) $d->depart,
-        'adultes' => (int) $d->adultes,
+        // La saisie reste brute jusqu'à ce que Validation vérifie son format entier.
+        'adultes' => (string) $d->adultes,
         // Garder le texte brut : la validation doit pouvoir refuser « -1 » ou « 2x ».
         'enfants' => (string) $d->enfants,
     ];
