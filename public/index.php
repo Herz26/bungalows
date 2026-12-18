@@ -5,6 +5,8 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Disponibilite;
+use Bungalows\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -51,6 +53,22 @@ function jourDuFormulaire(): string
 }
 
 Flight::route('GET /', fn () => page());
+
+Flight::route('POST /devis', function (): void {
+    $s = demande();
+    $db = Base::ouvrir();
+    $q = $db->prepare('SELECT * FROM bungalow WHERE id = ?');
+    $q->execute([$s['id_bungalow']]);
+    $b = $q->fetch();
+    $erreurs = $b ? Validation::controler($s, jourDuFormulaire(), $b) : ['Bungalow inconnu.'];
+    $valideDates = Bungalows\Dates::lire($s['arrivee']) !== null && Bungalows\Dates::lire($s['depart']) !== null
+        && $s['arrivee'] >= jourDuFormulaire() && $s['depart'] > $s['arrivee'];
+    if ($b && !$erreurs && $valideDates && !Disponibilite::estLibre($db, $s['id_bungalow'], $s['arrivee'], $s['depart'])) {
+        $erreurs[] = 'Bungalow indisponible sur au moins une nuit.';
+    }
+    page(['saisie' => $s, 'resultat' => ['erreurs' => $erreurs,
+        'lignes' => $erreurs ? [] : [['Résultat', 'Demande acceptable']], 'reservable' => false]]);
+});
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
 //   POST /devis          calcule et affiche le devis, ou les refus
