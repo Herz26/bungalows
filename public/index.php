@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
+use Bungalows\Annulation;
 use Bungalows\Disponibilite;
 use Bungalows\Tarification;
 use Bungalows\Validation;
@@ -91,6 +92,27 @@ Flight::route('POST /devis', function (): void {
     }
     page(['saisie' => $s, 'resultat' => ['erreurs' => $erreurs,
         'lignes' => $erreurs ? [] : [['Résultat', 'Demande acceptable']], 'reservable' => false]]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id): void {
+    $db = Base::ouvrir();
+    $resultat = Annulation::annuler($db, (int) $id, jourDuFormulaire());
+    if (!$resultat['ok']) {
+        page(['message' => ['type' => 'erreur', 'texte' => $resultat['erreur']]]);
+        return;
+    }
+
+    page([
+        'message' => ['type' => 'ok', 'texte' => 'Annulation enregistrée.'],
+        'resultat' => [
+            'erreurs' => [],
+            'lignes' => [
+                ['Pénalité (' . $resultat['pourcentage'] . ' %)', $resultat['penalite']],
+                ['Remboursement', $resultat['remboursement']],
+                ['Reste dû', $resultat['reste_du']],
+            ],
+        ],
+    ]);
 });
 
 // À AJOUTER PAR VOUS (voir tp-etudiant.md) :
